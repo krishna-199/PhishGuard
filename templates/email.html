@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Email Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🛡️ PhishGuard
+        </div>
+
+        <div class="subtitle">
+            Email Phishing Analyzer
+        </div>
+
+        <nav>
+    <a href="/">URL Scanner</a>
+    <a href="/email">Email Analyzer</a>
+    <a href="/history">Scan History</a>
+</nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <h1>Analyze a suspicious email</h1>
+
+            <p>
+                Paste an email message to check for common
+                phishing indicators.
+            </p>
+
+            <form method="POST">
+
+                <textarea
+                    name="email"
+                    rows="10"
+                    placeholder="Paste suspicious email here..."
+                    required
+                >{{ email_text }}</textarea>
+
+                <br><br>
+
+                <button type="submit">
+                    Analyze Email
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if result %}
+
+        <section class="results">
+
+            <div class="result-header">
+
+                <div>
+
+                    <h2>Email Security Analysis</h2>
+
+                </div>
+
+                <div class="score">
+
+                    <span>Risk Score</span>
+
+                    <strong>
+                        {{ score }}/100
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="risk-box">
+
+                <span>Risk Level</span>
+
+                <h2>
+                    {{ level }}
+                </h2>
+
+            </div>
+
+
+            <h3>Detected Indicators</h3>
+
+
+            <div class="indicators">
+
+                <div class="indicator">
+
+                    <span>Urgent Language</span>
+
+                    {% if result.urgent_words %}
+
+                        <strong class="danger">
+                            {{ result.urgent_words | join(', ') }}
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            None
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>Sensitive Information</span>
+
+                    {% if result.sensitive_words %}
+
+                        <strong class="danger">
+                            {{ result.sensitive_words | join(', ') }}
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            None
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>Suspicious Phrases</span>
+
+                    {% if result.suspicious_words %}
+
+                        <strong class="danger">
+                            {{ result.suspicious_words | join(', ') }}
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            None
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>Link Detected</span>
+
+                    {% if result.has_link %}
+
+                        <strong class="danger">
+                            Yes
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            No
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="recommendation">
+
+    <h3>Why is this email suspicious?</h3>
+
+    <ul class="explanation-list">
+
+        {% for explanation in explanations %}
+
+        <li>
+            ⚠️ {{ explanation }}
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+
+<div class="recommendation">
+
+    <div class="report-section">
+
+    <form method="POST" action="/generate-email-report">
+
+        <input
+            type="hidden"
+            name="email"
+            value="{{ email_text }}"
+        >
+
+        <button type="submit" class="report-button">
+            Generate PDF Report
+        </button>
+
+    </form>
+
+</div>
+
+    <h3>Recommended Action</h3>
+
+    {% if level == "LOW" %}
+
+        <p>
+            No major phishing indicators were detected.
+            However, verify the sender before taking action.
+        </p>
+
+    {% elif level == "MEDIUM" %}
+
+        <p>
+            Be cautious before clicking links or providing
+            personal information.
+        </p>
+
+    {% elif level == "HIGH" %}
+
+        <p>
+            Do not provide passwords, OTPs, banking details,
+            or other sensitive information.
+        </p>
+
+    {% else %}
+
+        <p>
+            Do not interact with this email until the sender
+            has been independently verified.
+        </p>
+
+    {% endif %}
+
+</div>
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            PhishGuard © 2026 
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Security Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🛡️ PhishGuard
+        </div>
+
+        <div class="subtitle">
+            Phishing Detection & Security Analysis
+        </div>
+
+        <nav>
+            <a href="/">URL Scanner</a>
+            <a href="/email">Email Analyzer</a>
+            <a href="/history">Scan History</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <h1>Check a suspicious URL</h1>
+
+            <p>
+                Analyze a URL for common phishing indicators
+                and security risks.
+            </p>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- URL FORM -->
+
+            <form method="POST" class="scan-form">
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="https://example.com"
+                    value="{{ url }}"
+                >
+
+                <button type="submit">
+                    Analyze URL
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if result %}
+
+        <section class="results">
+
+            <div class="result-header">
+
+                <div>
+
+                    <h2>Security Analysis</h2>
+
+                    <p class="scanned-url">
+                        {{ url }}
+                    </p>
+
+                </div>
+
+                <div class="score">
+
+                    <span>Risk Score</span>
+
+                    <strong>
+                        {{ score }}/100
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="risk-box">
+
+                <span>Risk Level</span>
+
+                <h2>
+                    {{ level }}
+                </h2>
+
+            </div>
+
+
+            <h3>Detected Security Indicators</h3>
+
+
+            <div class="indicators">
+
+                <div class="indicator">
+
+                    <span>HTTPS</span>
+
+                    {% if result.https %}
+
+                        <strong class="safe">
+                            Enabled
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="danger">
+                            Not Used
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>IP Address</span>
+
+                    {% if result.ip_address %}
+
+                        <strong class="danger">
+                            Detected
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            Not Detected
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>Long URL</span>
+
+                    {% if result.long_url %}
+
+                        <strong class="danger">
+                            Detected
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            Normal
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>@ Symbol</span>
+
+                    {% if result.at_symbol %}
+
+                        <strong class="danger">
+                            Detected
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            Not Detected
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>Subdomains</span>
+
+                    <strong>
+                        {{ result.subdomains }}
+                    </strong>
+
+                </div>
+
+
+                <div class="indicator">
+
+                    <span>Suspicious Keywords</span>
+
+                    {% if result.suspicious_keywords %}
+
+                        <strong class="danger">
+                            {{ result.suspicious_keywords | join(', ') }}
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="safe">
+                            None
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPLANATIONS -->
+
+            <div class="recommendation">
+
+                <h3>
+                    Why is this URL suspicious?
+                </h3>
+
+                <ul class="explanation-list">
+
+                    {% for explanation in explanations %}
+
+                    <li>
+                        ⚠️ {{ explanation }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- RECOMMENDATION -->
+
+            <div class="recommendation">
+
+                <h3>
+                    Recommended Action
+                </h3>
+
+
+                {% if level == "LOW" %}
+
+                    <p>
+                        The URL has a low risk score.
+                        Continue to verify the website
+                        before entering sensitive information.
+                    </p>
+
+
+                {% elif level == "MEDIUM" %}
+
+                    <p>
+                        Proceed with caution. Verify the
+                        website through an independent source
+                        before providing personal information.
+                    </p>
+
+
+                {% elif level == "HIGH" %}
+
+                    <p>
+                        Avoid entering passwords or sensitive
+                        information. Verify the destination
+                        before interacting with it.
+                    </p>
+
+
+                {% else %}
+
+                    <p>
+                        This URL contains several high-risk
+                        indicators. Avoid accessing it or
+                        entering any sensitive information.
+                    </p>
+
+                {% endif %}
+
+
+                <!-- PDF REPORT BUTTON -->
+
+                <div class="report-section">
+
+                    <form
+                        method="POST"
+                        action="/generate-report"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="url"
+                            value="{{ url }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="report-button"
+                        >
+                            Generate PDF Report
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            PhishGuard © 2026
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

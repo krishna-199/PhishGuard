@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Scan History - PhishGuard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🛡️ PhishGuard
+        </div>
+
+        <div class="subtitle">
+            Scan History
+        </div>
+
+        <nav>
+            <a href="/">URL Scanner</a>
+            <a href="/email">Email Analyzer</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/history">History</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="results">
+
+            <h2>Scan History</h2>
+
+            {% if scans %}
+
+                <div class="scan-list">
+
+                    {% for scan in scans %}
+
+                    <div class="scan-item">
+
+                        <div class="scan-url">
+
+                            <strong>
+                                {{ scan[1] }}
+                            </strong>
+
+                            <small>
+                                {{ scan[2] }}
+                            </small>
+
+                            <small>
+                                {{ scan[5] }}
+                            </small>
+
+                        </div>
+
+                        <div class="scan-score">
+
+                            <strong>
+                                {{ scan[3] }}/100
+                            </strong>
+
+                            <span>
+                                {{ scan[4] }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    No scans have been performed yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            PhishGuard © 2026 
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

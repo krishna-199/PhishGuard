@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🛡️ PhishGuard
+        </div>
+
+        <div class="subtitle">
+            Security Dashboard
+        </div>
+
+        <nav>
+            <a href="/">URL Scanner</a>
+            <a href="/email">Email Analyzer</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/history">History</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <h1>Security Dashboard</h1>
+
+            <p>
+                Overview of your PhishGuard security scans.
+            </p>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span>Total Scans</span>
+
+                <strong>
+                    {{ total_scans }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>High Risk</span>
+
+                <strong class="danger">
+                    {{ high_risk }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Medium Risk</span>
+
+                <strong class="warning">
+                    {{ medium_risk }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>Low Risk</span>
+
+                <strong class="safe">
+                    {{ low_risk }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Scans -->
+
+        <section class="results">
+
+            <h2>Recent URL Scans</h2>
+
+            {% if scans %}
+
+                <div class="scan-list">
+
+                    {% for scan in scans[:10] %}
+
+                    <div class="scan-item">
+
+                        <div class="scan-url">
+
+                            <strong>
+                                {{ scan[2] }}
+                            </strong>
+
+                            <small>
+                                {{ scan[5] }}
+                            </small>
+
+                        </div>
+
+
+                        <div class="scan-score">
+
+                            <strong>
+                                {{ scan[3] }}/100
+                            </strong>
+
+                            <span>
+                                {{ scan[4] }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    No URL scans have been performed yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <section class="quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div>
+
+                <a href="/" class="action-button">
+                    Scan URL
+                </a>
+
+                <a href="/email" class="action-button">
+                    Analyze Email
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            PhishGuard © 2026 
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

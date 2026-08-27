@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+phishguard.db
+
+reports/*.pdf
+
+.vscode/
+.idea/
+
+.env

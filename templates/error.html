@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Error</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🛡️ PhishGuard
+        </div>
+
+        <div class="subtitle">
+            Phishing Detection & Security Analysis
+        </div>
+
+        <nav>
+            <a href="/">URL Scanner</a>
+            <a href="/email">Email Analyzer</a>
+            <a href="/history">Scan History</a>
+            <a href="/dashboard">Dashboard</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="error-page">
+
+            <h1>Something went wrong</h1>
+
+            <p>
+                PhishGuard could not complete your request.
+            </p>
+
+            <p class="error-detail">
+                {{ message }}
+            </p>
+
+            <a href="/" class="back-button">
+                Return to PhishGuard
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            PhishGuard © 2026
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
